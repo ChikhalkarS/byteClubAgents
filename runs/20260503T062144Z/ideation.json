@@ -1,0 +1,66 @@
+{
+  "area_of_interest": "AI productivity hacks for creators",
+  "target_platforms": [
+    "youtube",
+    "instagram"
+  ],
+  "selected_angle": "AI Productivity Hacks: How to Boost Your Content Creation Efficiency with AI Tools",
+  "trends": [
+    {
+      "trend_name": "10 Essential AI Tools for Content Creators",
+      "source": "youtube_shorts",
+      "rationale": "These tools can help content creators automate tasks, analyze data, and generate high-quality content faster.",
+      "audience": "Creators of all skill levels",
+      "hook_angle": "Discover the 10 Essential AI Tools for Content Creators to Boost Your Efficiency",
+      "viral_score": 85
+    },
+    {
+      "trend_name": "AI-Driven Content Creation: How to Create High-Quality Content with AI",
+      "source": "youtube_shorts",
+      "rationale": "Learn how to use AI tools like GPT-3 and Hugging Face Transformers to create high-quality content that resonates with your audience.",
+      "audience": "Content creators looking to improve their writing skills",
+      "hook_angle": "Discover How to Create High-Quality Content with AI Tools: A Step-by-Step Guide",
+      "viral_score": 80
+    },
+    {
+      "trend_name": "AI-Assisted Video Editing: How to Use AI for Faster and More Accurate Video Creation",
+      "source": "youtube_shorts",
+      "rationale": "Learn how to use AI tools like Adobe Premiere Pro and Final Cut Pro to create professional-quality videos faster.",
+      "audience": "Video editors looking to streamline their workflow",
+      "hook_angle": "Discover How to Use AI for Faster and More Accurate Video Creation: A Step-by-Step Guide",
+      "viral_score": 75
+    },
+    {
+      "trend_name": "AI-Powered Content Marketing Strategies: How to Boost Your Business with AI",
+      "source": "youtube_shorts",
+      "rationale": "Learn how to use AI tools like Hootsuite and Google Analytics to create targeted content marketing strategies.",
+      "audience": "Business owners looking to improve their online presence",
+      "hook_angle": "Discover How to Use AI-Powered Content Marketing Strategies: A Step-by-Step Guide",
+      "viral_score": 70
+    },
+    {
+      "trend_name": "AI-Assisted Customer Service: How to Improve Your Customer Experience with AI",
+      "source": "youtube_shorts",
+      "rationale": "Learn how to use AI tools like IBM Watson and Salesforce Einstein to improve customer service.",
+      "audience": "Customer service representatives looking to streamline their interactions with customers",
+      "hook_angle": "Discover How to Use AI-Assisted Customer Service: A Step-by-Step Guide",
+      "viral_score": 65
+    },
+    {
+      "trend_name": "AI-Driven Content Creation Tools: The Future of Content Marketing",
+      "source": "youtube_shorts",
+      "rationale": "Learn how to use AI tools like Hugging Face Transformers and OpenAI GPT-3 to create content that is more engaging and informative.",
+      "audience": "Content marketers looking to stay ahead of the curve",
+      "hook_angle": "Discover How to Use AI-Driven Content Creation Tools: The Future of Content Marketing",
+      "viral_score": 60
+    },
+    {
+      "trend_name": "AI-Powered Video Production: How to Create Professional Videos with AI",
+      "source": "youtube_shorts",
+      "rationale": "Learn how to use AI tools like Adobe Premiere Pro and Final Cut Pro to create professional-quality videos that are more engaging and informative.",
+      "audience": "Video producers looking to streamline their workflow",
+      "hook_angle": "Discover How to Use AI-Powered Video Production: A Step-by-Step Guide",
+      "viral_score": 55
+    }
+  ]
+}

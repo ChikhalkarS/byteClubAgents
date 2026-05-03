@@ -1,0 +1,263 @@
+﻿Engineering an Autonomous Agentic Content Creation Ecosystem on Apple M2 Silicon
+The advent of the M2 architecture marked a significant inflection point for independent developers seeking to deploy sophisticated artificial intelligence pipelines on consumer-grade hardware. By leveraging the unified memory architecture and the integrated Neural Engine of the Apple Silicon platform, it is now possible to orchestrate a multi-agent system that handles the entire content lifecycle—from trend ideation to automated publication—using basic Python. This report provides an exhaustive blueprint for constructing such a system, focusing on the integration of four specialized agents: an Ideator AI for market research, a Content Creator AI for scripting, a Video Generator AI for media synthesis, and an Uploader AI for cross-platform distribution. Central to this architecture is the balance between local processing efficiency and the strategic utilization of low-cost or free cloud-based APIs to maintain a sustainable production environment on a Mac Air M2.
+Hardware Optimization and the Unified Memory Paradigm
+The Mac Air M2 is characterized by its high memory bandwidth and integrated GPU, which are essential for running large language models and diffusion-based video generators. Unlike traditional x86 architectures where data must travel across a PCIe bus between the CPU and a discrete GPU, the M2’s unified memory allows all components to access the same physical RAM pool.1 This design minimizes latency during agentic context switching, which is critical when multiple Python-based agents are communicating via an orchestration layer like LangGraph or CrewAI.3
+To maximize performance for AI workloads, the system must interact with the Metal Performance Shaders (MPS) backend in PyTorch. For developers, this necessitates a specific approach to device detection in Python scripts to ensure the GPU is utilized rather than falling back to the significantly slower CPU.4 The mathematical efficiency of tensor operations on the M2 can be expressed through the relationship of the unified memory bandwidth    and the processing latency   . The effective throughput    of a model with    parameters in a multi-agent environment is modeled as:
+  
+
+In this equation,    represents the quantization level (e.g., 4-bit or 8-bit) and    represents the word size of the unified memory fabric. On the M2, the reduction in    due to the absence of bus transfers allows for nearly linear scaling of agent communication speeds.2
+
+
+Hardware Component
+	Specification (M2 Air)
+	Strategic Utility in AI Pipelines
+	CPU Cores
+	8-core (4 performance, 4 efficiency)
+	Sequential logic and orchestration of agent states 6
+	GPU Cores
+	Up to 10-core
+	Accelerated diffusion and video rendering via MPS 1
+	Neural Engine
+	16-core
+	High-speed inference for small specialized LLMs 7
+	Unified Memory
+	8GB to 24GB
+	Shared data pool for seamless agentic context switching 8
+	Memory Bandwidth
+	100 GB/s
+	Rapid loading of DiT weights for video generation 2
+	The thermal design of the MacBook Air M2, which lacks active cooling fans, introduces a variable into the research plan. Prolonged video rendering or heavy LLM inferencing can lead to thermal throttling, where the clock speed is reduced to manage heat.6 Consequently, an autonomous workflow must incorporate "cooldown" periods or utilize asynchronous processing to maintain consistent throughput without degrading hardware longevity. This is particularly relevant when running the Ideator and Content Creator agents in parallel with the Video Generator, as the cumulative thermal load can impact the render times of the final MP4 output.9
+Orchestration Frameworks: LangGraph vs. CrewAI for M2 Environments
+Building an autonomous system requires a robust framework to manage the interactions between agents. LangGraph and CrewAI offer two distinct philosophies for orchestration, both of which are compatible with the ARM64 Python environment on macOS. LangGraph is a stateful orchestration library that treats the workflow as a graph where nodes are agents and edges represent the flow of information.3 This is particularly advantageous for content creation because it allows for "cycles"—loops where an agent can refine its output based on feedback from another agent.11
+CrewAI, conversely, utilizes a role-based collaborative approach. It is designed for "crews" where each agent has a specific persona, backstory, and goal. In a content factory, this might involve a "Researcher" agent that scrapes trends and an "Editor" agent that ensures the scripts meet brand guidelines.3 While CrewAI is excellent for rapid prototyping and linear task delegation, LangGraph offers more granular control for complex branching logic, such as a conditional edge that decides whether a generated video is high-quality enough to proceed to the Uploader AI or if it must be regenerated.10
+
+
+Orchestration Metric
+	LangGraph
+	CrewAI
+	Architectural Model
+	Directed Acyclic/Cyclic Graphs 11
+	Role-Based Coordinator-Worker 10
+	State Management
+	Stateful with Checkpointing 10
+	Task-Based Memory 3
+	Complexity Handling
+	High (Cycles and branching) 10
+	Moderate (Sequential pipelines) 10
+	Developer Expertise
+	High (Requires graph logic) 10
+	Beginner (Easy to define personas) 3
+	Mac M2 Performance
+	Low Overhead (Standard Python) 3
+	Minimal Overhead (Role-based logic) 3
+	The integration of the Model Context Protocol (MCP) further enhances the M2's capability. MCP serves as a stable contract between the agents and the tools they use, such as a local video editor or a file-reading utility.12 By defining tool-servers that are MCP-compatible, the developer ensures that the Ideator AI can read a local database of trends and the Uploader AI can interact with the file system using a unified interface that is invisible to the core agent logic.12 This abstraction is vital for portability and maintenance in a basic Python setup.
+The Ideator AI: Autonomous Trend Harvesting and Niche Analysis
+The first agent in the pipeline, the Ideator AI, is responsible for identifying high-potential topics that are likely to go viral on Instagram Reels and YouTube Shorts. This agent must bridge the gap between raw web data and actionable creative concepts. On the Mac M2, this is achieved by combining Python scraping libraries with lightweight LLMs for trend synthesis.
+Web Scraping and Hidden API Access
+Social media platforms like Instagram employ sophisticated anti-scraping measures. To circumvent these while maintaining a "free or cheap" profile, the Ideator AI utilizes Selenium or Playwright to simulate human browsing patterns.13 However, a more efficient method involves accessing hidden GraphQL endpoints. By inspecting network traffic, the Ideator AI can identify doc_id values that correspond to specific queries for trending reels or hashtags.15 These endpoints provide structured JSON data that is significantly easier for the Ideator to parse than raw HTML.15
+
+
+Scraping Technology
+	Resource Cost
+	Anti-Blocking Capability
+	M2 Efficiency
+	Selenium
+	Free (Local) 14
+	High (Browser simulation) 14
+	Moderate (High CPU usage) 14
+	BeautifulSoup
+	Free (Local) 16
+	Low (Easy to detect) 16
+	High (Very lightweight) 16
+	ScrapFly
+	Low-cost (API) 15
+	Very High (Rotating proxies) 15
+	Excellent (Offloads processing) 15
+	yt-dlp
+	Free (Local) 17
+	High (Robust updates) 17
+	High (Efficient metadata extraction) 17
+	The Ideator AI uses yt-dlp to monitor specific niches on YouTube. By searching for the #shorts keyword and filtering for the most-viewed videos in the last 24 hours, the agent can build a database of successful hooks and topics.17 It can even extract auto-generated captions to perform sentiment analysis or keyword frequency checks, identifying exactly which phrases are resonating with audiences in real-time.17 This data forms the "Inspiration Buffer" that is passed to the Content Creator AI.
+Trend Synthesis and Viral Prediction
+Once the raw data is collected, the Ideator AI must analyze it to propose a "content package." This package includes a viral hook, a target demographic, and a predicted engagement score. On the M2, this reasoning can be performed by a local LLM (like Llama 3 or Mistral 7B) running via mlx-lm or a low-cost API like Gemini 3 Flash.5 Gemini 3 Flash is particularly useful for this stage because its large context window allows the Ideator to process dozens of scraped trending descriptions simultaneously to find commonalities.19
+The transition from ideation to creation is managed by a "Dispatcher" node in the orchestration graph. If the Ideator finds a trend that aligns with the user's defined niche (e.g., "AI Productivity Hacks"), it generates a JSON object containing the research notes and triggers the next phase.3 If no suitable trend is found, the Ideator enters a wait-state, effectively behaving as a "cron-style" background worker on the Mac.11
+The Content Creator AI: Narrative Engineering and Media Planning
+The Content Creator AI receives the ideation package and is tasked with generating the production assets. This includes the script, the scene-by-scene storyboard, and the specific prompts for the Video Generator AI. This agent functions as the "Director" of the autonomous system, ensuring that the final output is not just a collection of clips but a cohesive story.
+Model-Aware Scripting and Shot Lists
+A critical insight for M2-based pipelines is the concept of "model-aware" planning. Different video generation tools have different constraints regarding clip length and motion quality. The Content Creator AI must be aware of these constraints to ensure that the script is "renderable".19 For example, if using a model that generates 5-second clips, the Content Creator must break the narrative into 5-second "beats" to avoid jarring transitions during the final assembly.19
+The creator agent uses a hierarchical prompt structure to develop the script. It first generates a high-level narrative arc, then breaks that arc into specific scenes. Each scene is accompanied by:
+* A Narration Script: For the audio synthesis agent.21
+* A Visual Description: An optimized prompt for the Video Generator.22
+* A Sound Effect (SFX) Prompt: To enhance the immersive quality of the short.19
+Maintaining Visual Consistency
+One of the greatest challenges in autonomous content creation is maintaining a consistent visual style across multiple generated clips. The Content Creator AI solves this by generating a "Visual Identity" string—a detailed description of the art style, lighting, and color palette—which is then prepended to every video prompt.19 For a documentary-style short, this might include terms like "cinematic 35mm film grain, moody volumetric lighting, teal and orange color grade".19 By injecting this consistent prompt-logic, the agent ensures that the various scenes look like they belong to the same project, even when generated by different underlying models.
+
+
+Creative Component
+	LLM Recommendation
+	Cost Strategy
+	Script Writing
+	Gemini 3 Flash 19
+	Ultra-low cost per 1M tokens
+	Visual Prompting
+	Claude 3.5 Sonnet 19
+	High-quality reasoning for complex imagery
+	Storyboard Planning
+	Llama 3 (Local via MLX) 5
+	Free local processing on M2
+	Metadata Generation
+	Gemini 3.1 Pro 19
+	SEO optimization for YouTube/Instagram
+	The Video Generator AI: Synthesizing Media on a Budget
+The Video Generator AI is the most resource-intensive component of the system. For a Mac Air M2 user, the strategy must be bifurcated: utilizing local "Free" models for short, simple clips and "Cheap" cloud APIs for high-fidelity, high-resolution content.
+Local Generation with MLX and Wan 2.1
+The release of the Wan 2.1 model family has provided a powerful tool for Mac users. The 1.3B parameter model is small enough to run on an M2 Air with 16GB of RAM, provided the developer uses the MLX framework.22 MLX is Apple's specialized machine learning library that optimizes diffusion models for Metal acceleration.2
+Running Wan 2.1 locally requires managing memory through "offloading." In basic Python, this is accomplished by using flags like --offload_model True and --t5_cpu, which move the heavy text-encoder parts of the model to the CPU/RAM, leaving the GPU free to handle the intensive diffusion steps.25 While local generation is "free" in terms of credits, it is time-intensive; a 5-second clip may take several minutes to render on an M2 Air.24 This makes local generation ideal for "Batch Mode"—where the system works overnight to produce a library of clips for future use.26
+Cloud APIs: fal.ai and Grok Imagine
+When speed and resolution are paramount, cloud-based APIs offer a scalable alternative. Providers like fal.ai and Grok Imagine have moved to a "pay-per-use" model that is extremely cost-effective for short-form content.23 These APIs are accessed via simple Python requests or dedicated SDKs, fitting perfectly into a basic Python setup.
+
+
+Video API
+	Cost (per second)
+	Resolution
+	Key Advantage
+	fal.ai (Wan 2.1)
+	$0.10 27
+	480p/720p
+	Fastest turnaround; very cheap 28
+	fal.ai (Kling 3)
+	$0.22 - $0.33 28
+	1080p
+	Cinematic motion; high prompt adherence 28
+	Grok Imagine
+	$0.05 - $0.07 23
+	480p/720p
+	Native audio/lip-sync; Aurora engine 23
+	Replicate
+	Variable (usage-based) 19
+	Up to 4K
+	Supports LTX-2 and custom checkpoints 19
+	Grok Imagine is particularly noteworthy for the "Cheap" category because it generates native audio, including dialogue and ambient sound, alongside the video in a single pass.23 This eliminates the need for a separate lip-sync step, which is often a point of failure in automated pipelines. A 10-second 720p clip with audio costs approximately $0.70, making it viable for creators producing 2-3 shorts per week.23
+Leveraging Free Sandboxes and Unicorns
+For the "Free" requirement, developers can target "unicorn" platforms like ZSky AI, which in 2025 offers a free REST API for 1080p generation with daily rate limits.29 Additionally, fal.ai often provides a $10 signup credit, which, when used with models like Wan 1.3B (costing pennies per second), allows for the generation of hundreds of clips before any financial commitment is required.29 This "sandbox-hopping" strategy is a core part of a budget-conscious research plan.
+Audio Synthesis and the Edge-TTS Advantage
+Content creation is incomplete without high-quality audio. While ElevenLabs is the industry leader, its cost can quickly exceed a "cheap" budget. The research plan identifies the edge-tts library as the optimal solution for free, high-quality narration.
+Implementing Microsoft Edge Neural Voices
+The edge-tts Python library interacts with the same neural voices used in the Microsoft Edge browser's "Read Aloud" feature.30 These voices are significantly more expressive and human-like than standard system voices. The library is asynchronous, making it highly efficient on the M2's multi-core architecture.31
+
+
+Python
+
+
+
+
+import asyncio
+import edge_tts
+
+async def generate_narration(text, output_file="narration.mp3"):
+   voice = "en-US-AvaMultilingualNeural" # A popular neural voice
+   communicate = edge_tts.Communicate(text, voice)
+   await communicate.save(output_file)
+
+In addition to the audio file, edge-tts can output subtitle files (.vtt) that contain precise timestamps for each word.30 The Content Creator AI can use these timestamps to generate "word-by-word" animated captions, a staple of high-engagement short-form content.33 This process is "free" and runs locally on the M2 in seconds, providing a professional polish without API costs.33
+Video Assembly and Programmatic Editing
+Once the Ideator has identified the trend, the Creator has written the script, and the Generator has produced the clips and audio, the system must assemble them. This is the stage where "Basic Python" is most powerful, using libraries like MoviePy and FFmpeg.
+Programmatic Composition with MoviePy
+MoviePy acts as a wrapper for FFmpeg, allowing the developer to treat video editing as a programming task. The assembly script follows a standard "Content Machine" logic:
+1. Concatenate Video Clips: Stitch together the 5-second beats into a 60-second sequence.25
+2. Overlay Audio: Sync the edge-tts narration with the visual sequence.33
+3. Apply Transitions: Use simple cross-fades or programmatic zooms (Ken Burns effects) for static images.33
+4. Burn Subtitles: Use the VTT file from the audio agent to create text overlays that change in real-time.33
+5. Render for Platform: Export as a vertical 1080x1920 MP4 optimized for mobile viewing.34
+On the M2, the rendering speed of MoviePy is largely dependent on the version of FFmpeg installed. Developers must ensure they are using the ARM64 build to take advantage of the hardware-accelerated H.264 encoders.34 This assembly process can be fully automated—as soon as the Video Generator AI saves a file to the /output folder, a Python "folder watcher" can trigger the final render.37
+The Uploader AI: Automated Cross-Platform Distribution
+The final agent, the Uploader AI, is responsible for taking the completed video and publishing it to Instagram and YouTube. This requires navigating the complexities of both official and unofficial APIs.
+Instagram Reels: Official vs. Private API
+For developers seeking long-term stability, the Meta Graph API is the only official route. It requires an Instagram Business or Creator account linked to a Facebook Page.13 The Uploader AI must first host the video on a public URL (such as a temporary Amazon S3 bucket or a local server exposed via Ngrok) because Meta’s API fetches the video from a URL rather than accepting a direct file upload.13
+If the developer lacks a business account, the instagrapi library is a powerful unofficial alternative. It uses Instagram's private mobile and web APIs to upload Reels directly from the M2.38 However, the Uploader AI must incorporate "Human Mimicry"—delays between login and upload, and session persistence (storing cookies in a session.json file)—to avoid triggering Instagram's bot detection.20
+YouTube Shorts: Data API v3 and OAuth
+Uploading to YouTube is handled via the YouTube Data API v3. This requires a Google Cloud project and the configuration of OAuth 2.0 credentials.39 The Uploader AI uses the google-api-python-client to perform a "resumable upload," which is more resilient to network interruptions.41
+The Uploader AI also takes the metadata generated by the Content Creator AI (titles, SEO descriptions, and hashtags) and applies them during the upload process.39 To maximize engagement, the Uploader can schedule posts for specific "peak times" (e.g., 8:00 AM New York time) using the API's scheduling features.13
+
+
+Platform
+	Official Path
+	Unofficial Path
+	Reliability
+	Instagram Reels
+	Meta Graph API (/media) 13
+	instagrapi (reel_upload) 38
+	High (Official) / Low (Private)
+	YouTube Shorts
+	YouTube Data API (videos.insert) 39
+	Selenium (Browser Automation) 13
+	High (Official) / Medium (Selenium)
+	TikTok
+	TikTok Content Posting API 37
+	upload-post (Aggregator) 37
+	Medium (Complex OAuth)
+	Strategic Research Plan and Implementation Roadmap
+Developing this system on a Mac M2 requires a phased approach to ensure stability and cost-efficiency. The following plan outlines the progression from a basic script to a fully autonomous content factory.
+Phase 1: Environment and Silicon Tuning
+The initial step is to optimize the macOS environment. This involves installing the ARM64 version of Python (3.11+) and PyTorch with MPS support.1 The developer should also install Homebrew to manage dependencies like ffmpeg, cmake, and protobuf, which are required for local model execution.7
+Phase 2: Building the Agentic Core
+Using LangGraph, the developer should construct a "Minimal Viable Pipeline." This graph starts with a simple Ideator that scrapes one hashtag on Instagram and passes it to a Content Creator that generates a script via the Gemini API.19 At this stage, the audio should be generated using edge-tts, as it is the most reliable "free" component.30
+Phase 3: Integrating Video Generation
+With the text and audio logic in place, the Video Generator AI is integrated. For the "Mac M2" research objective, this means setting up the mlx-video repository to run Wan 2.1 locally for testing.22 Once local rendering is verified, the developer can add a "Cloud Switch" in the Python code—using the local model for low-priority clips and the fal.ai API for high-priority viral content.26
+Phase 4: Automation and Error Handling
+The final phase involves adding the Uploader AI and robust error handling. The system should be wrapped in a "Supervisor" loop that checks for API rate limits and hardware temperature.10 If the M2 becomes too hot, the Supervisor pauses the graph until the CPU temperature returns to a safe threshold.6 Additionally, the system should implement "Checkpointing," allowing it to resume a half-finished video generation if the script is interrupted.10
+Cost-Benefit Analysis: The $1.00 Content Factory
+The "cheap" requirement is fulfilled by a strategic mix of local and cloud resources. For an average 60-second short, the cost breakdown is remarkably low:
+* Ideation (Scraping): Free (Local Selenium).14
+* Scripting (LLM): ~$0.001 (Gemini 3 Flash).19
+* Video Generation: ~$0.50 - $0.80 (fal.ai or Grok).23
+* Audio Synthesis: Free (Edge-TTS).30
+* Assembly: Free (Local M2 processing).33
+* Uploading: Free (Official APIs).39
+The total cost remains under $1.00 per high-quality video, a price point that enables the deployment of high-volume content strategies (e.g., posting 3-5 times a day across multiple accounts) that would be impossible with traditional production methods.
+Conclusion and Future Outlook
+The Mac Air M2 provides a uniquely capable platform for autonomous content creation, primarily due to its unified memory architecture and the emerging ecosystem of MLX-optimized models. By orchestrating a pipeline of Ideator, Content Creator, Video Generator, and Uploader agents through a stateful framework like LangGraph, developers can build a system that is both cost-effective and highly autonomous. The "free or cheap" requirement is best met by utilizing local M2 processing for ideation and assembly, while selectively using high-performance cloud APIs for media generation. As models continue to be distilled and quantized, the reliance on cloud APIs will likely decrease, moving toward a "Full Local" pipeline where the only cost of content production is the electricity required to power the M2 silicon. This convergence of agentic AI and efficient hardware democratizes media production, allowing a single developer to operate at the scale of a digital media agency with minimal overhead.
+Works cited
+1. How to use Stable Diffusion in Apple Silicon (M1/M2) - Hugging Face, accessed on May 3, 2026, https://huggingface.co/docs/diffusers/v0.5.1/optimization/mps
+2. MLX - LFM Docs! - Liquid AI, accessed on May 3, 2026, https://docs.liquid.ai/deployment/on-device/mlx
+3. Multi-Agent Systems: LangGraph, LlamaIndex & CrewAI, accessed on May 3, 2026, https://scrapegraphai.com/blog/multi-agent
+4. Add Apple M-series (MPS) device support to Python scripts · Issue #977 · rasbt/LLMs-from-scratch - GitHub, accessed on May 3, 2026, https://github.com/rasbt/LLMs-from-scratch/issues/977
+5. Local LLM on Apple w/ MLX - Dr. Aman Yadav, accessed on May 3, 2026, https://www.amanyadav.org/local-llm-on-apple-w-mlx/
+6. DOES IT THROTTLE? Apple M2 MacBook Air Benchmarks - YouTube, accessed on May 3, 2026, https://www.youtube.com/watch?v=6LSCQJfj6TI
+7. How to install and run Stable Diffusion on Apple Silicon Macs, accessed on May 3, 2026, https://stable-diffusion-art.com/install-mac/
+8. Run Stable Diffusion on your M1 Mac's GPU – Replicate blog, accessed on May 3, 2026, https://replicate.com/blog/run-stable-diffusion-on-m1-mac
+9. Apple M2 MacBook Air / PERFORMANCE & SPEED TEST - YouTube, accessed on May 3, 2026, https://www.youtube.com/watch?v=FoW8toqnEbs
+10. AI Agent Orchestration: Multi-Agent Workflow Guide - Digital Applied, accessed on May 3, 2026, https://www.digitalapplied.com/blog/ai-agent-orchestration-workflows-guide
+11. LangGraph + CrewAI: Crash Course for Beginners [Source Code Included] - YouTube, accessed on May 3, 2026, https://www.youtube.com/watch?v=5eYg1OcHm5k
+12. How to Build a Multi-Agent AI System with LangGraph, MCP, and A2A [Full Book], accessed on May 3, 2026, https://www.freecodecamp.org/news/how-to-build-a-multi-agent-ai-system-with-langgraph-mcp-and-a2a-full-book/
+13. GitHub - VAggarwal97/AutoReelUpload: Paste an Instagram Reel ..., accessed on May 3, 2026, https://github.com/VAggarwal97/AutoReelUpload
+14. Best Web Scraping for Instagram with Selenium - Kaggle, accessed on May 3, 2026, https://www.kaggle.com/code/alyhassanshehata/best-web-scraping-for-instagram-with-selenium
+15. How to Scrape Instagram in 2026 - Scrapfly Blog, accessed on May 3, 2026, https://scrapfly.io/blog/posts/how-to-scrape-instagram
+16. insta-scrape - PyPI, accessed on May 3, 2026, https://pypi.org/project/insta-scrape/
+17. Use full text search on youtube channles with yt-dlp - Joe Martinez, accessed on May 3, 2026, https://notjoemartinez.com/blog/youtube_full_text_search/
+18. Downloading youtube shorts/finding urls of youtube shorts (python) : r/youtubedl - Reddit, accessed on May 3, 2026, https://www.reddit.com/r/youtubedl/comments/zkvddx/downloading_youtube_shortsfinding_urls_of_youtube/
+19. Saganaki22/ContentMachine: An all-in-one AI pipeline for ... - GitHub, accessed on May 3, 2026, https://github.com/Saganaki22/ContentMachine
+20. How to Automate Your Instagram with Python using instagrapi and replit.com, accessed on May 3, 2026, https://aalapdavjekar.medium.com/how-to-automate-your-instagram-with-python-using-instagrapi-and-replit-com-9fe64e62711b
+21. Building a Text-to-Speech (TTS) GUI with Python | by Tayeblagha | Medium, accessed on May 3, 2026, https://medium.com/@tayeblagha/%EF%B8%8F-building-a-text-to-speech-tts-gui-with-python-61e83550ee19
+22. MLX-Video is the best package for inference and finetuning of Image-Video-Audio generation models on your Mac using MLX. - GitHub, accessed on May 3, 2026, https://github.com/Blaizzy/mlx-video
+23. Grok Imagine: AI Image & Video Generation by xAI - Fal.ai, accessed on May 3, 2026, https://fal.ai/grok-imagine
+24. Wan-AI/Wan2.1-I2V-14B-720P · Wan2.1 Image to Video Support for MacOS MLX, accessed on May 3, 2026, https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-720P/discussions/5
+25. Running Wan2.1 Text-to-Video Model on macOS - Kenny Cason, accessed on May 3, 2026, https://kennycason.com/posts/2025-05-20-wan2.1-on-macos.html
+26. Benchmarking WAN2.1: Open-Source Text-to-Video Generation on SaladCloud, accessed on May 3, 2026, https://blog.salad.com/benchmarking-wan2-1/
+27. Veo 3.1 | Text to Video - Fal.ai, accessed on May 3, 2026, https://fal.ai/models/fal-ai/veo3.1
+28. 10 Best AI Video Generators in 2026 - Fal.ai, accessed on May 3, 2026, https://fal.ai/learn/tools/ai-video-generators
+29. Is there any AI to generate Videos with a free API? : r/generativeAI - Reddit, accessed on May 3, 2026, https://www.reddit.com/r/generativeAI/comments/1sudc5c/is_there_any_ai_to_generate_videos_with_a_free_api/
+30. Python edge TTS - Daniel Gustaw, accessed on May 3, 2026, https://gustawdaniel.com/notes/python-edge-tts/
+31. Edge TTS: The Ultimate Guide for Developers - VideoSDK, accessed on May 3, 2026, https://videosdk.live/developer-hub/ai/edge-tts
+32. Free and High-Quality Text-to-Speech using Python (Full Tutorial) - YouTube, accessed on May 3, 2026, https://www.youtube.com/watch?v=BifghXWqBkM
+33. I built an open-source AI video generator that creates YouTube ..., accessed on May 3, 2026, https://www.reddit.com/r/SideProject/comments/1rw1lw1/i_built_an_opensource_ai_video_generator_that/
+34. video-automation · GitHub Topics, accessed on May 3, 2026, https://github.com/topics/video-automation
+35. youtube-shorts-generator · GitHub Topics, accessed on May 3, 2026, https://github.com/topics/youtube-shorts-generator
+36. reels-maker · GitHub Topics, accessed on May 3, 2026, https://github.com/topics/reels-maker
+37. How to Automate Social Media Posting with Python (Full Tutorial) | Upload-Post.com, accessed on May 3, 2026, https://www.upload-post.com/how-to/automate-social-media-posting-with-python/
+38. GitHub - subzeroid/instagrapi: The fastest and powerful Python library for Instagram Private API 2026 with HikerAPI SaaS, accessed on May 3, 2026, https://github.com/subzeroid/instagrapi
+39. Upload a Video | YouTube Data API - Google for Developers, accessed on May 3, 2026, https://developers.google.com/youtube/v3/guides/uploading_a_video
+40. Upload To YouTube With Python: A Complete Guide - Ftp, accessed on May 3, 2026, https://ftp.bills.com.au/lunar-tips/upload-to-youtube-with-python-a-complete-guide-1764798256
+41. api-samples/python/upload_video.py at master - GitHub, accessed on May 3, 2026, https://github.com/youtube/api-samples/blob/master/python/upload_video.py
+42. How to Auto-Post YouTube Shorts via API (with Scheduling), accessed on May 3, 2026, https://www.upload-post.com/how-to/auto-post-youtube-shorts/
+43. Running Stable Diffusion on M1/M2 Mac | Weird Wonderful AI Art, accessed on May 3, 2026, https://weirdwonderfulai.art/resources/running-stable-diffusion-on-m1-m2-mac/

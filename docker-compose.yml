@@ -1,0 +1,36 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: contentstudio-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: contentstudio-app
+    depends_on:
+      ollama:
+        condition: service_started
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen3.6-coder
+      OUTPUT_DIR: /app/output
+      YOUTUBE_VISIBILITY: unlisted
+    volumes:
+      - ./runs:/app/runs
+      - ./output:/app/output
+      - ./examples:/app/examples
+    command: ["python", "-m", "src.content_studio.main", "--input-file", "examples/topic_input.json"]
+
+volumes:
+  ollama_data:

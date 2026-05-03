@@ -1,0 +1,34 @@
+{
+  "area_of_interest": "Entire Timeline Of human history",
+  "target_platforms": [
+    "youtube",
+    "instagram"
+  ],
+  "selected_angle": "Entire Timeline Of human history: practical daily workflow wins",
+  "trends": [
+    {
+      "trend_name": "Entire Timeline Of human history: 3 mistakes creators repeat",
+      "source": "instagram",
+      "rationale": "Short educational formats with mistakes framing perform well.",
+      "audience": "Creators and founders",
+      "hook_angle": "Start with the most expensive mistake first",
+      "viral_score": 82
+    },
+    {
+      "trend_name": "Entire Timeline Of human history: before/after stack",
+      "source": "youtube_shorts",
+      "rationale": "Before-after contrast increases watch completion.",
+      "audience": "Productivity-focused creators",
+      "hook_angle": "Show old vs new workflow in first 2 seconds",
+      "viral_score": 79
+    },
+    {
+      "trend_name": "Entire Timeline Of human history: top tools this week",
+      "source": "instagram",
+      "rationale": "Weekly tool lists are highly saveable.",
+      "audience": "Early adopters",
+      "hook_angle": "Rank tools by time saved per day",
+      "viral_score": 76
+    }
+  ]
+}

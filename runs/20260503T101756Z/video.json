@@ -1,0 +1,7 @@
+{
+  "duration_sec": 30,
+  "video_path": "output/mock-video-20260503T101756Z.mp4",
+  "thumbnail_path": "output/mock-video-20260503T101756Z.jpg",
+  "generation_id": "mock-gen-20260503T101756Z",
+  "status": "success"
+}

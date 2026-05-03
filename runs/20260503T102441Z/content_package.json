@@ -1,0 +1,45 @@
+{
+  "title": "AI productivity hacks for creators: 30-Second Creator Upgrade",
+  "hook": "Stop wasting hours. Fix your workflow in 30 seconds.",
+  "caption": "Three quick changes to make your creator workflow faster today.",
+  "description": "A compact breakdown of practical workflow upgrades with clear steps.",
+  "script": "Hook with the biggest workflow mistake, reveal a better stack, and end with a simple challenge for viewers to apply today.",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "timestamp_range": "00:00-00:06",
+      "narration": "Most creators lose hours on avoidable setup mistakes.",
+      "visual_prompt": "Fast montage of cluttered editing timeline",
+      "duration_sec": 6
+    },
+    {
+      "scene_number": 2,
+      "timestamp_range": "00:06-00:14",
+      "narration": "Use one capture tool, one script template, and one publish checklist.",
+      "visual_prompt": "Clean split-screen of three tools",
+      "duration_sec": 8
+    },
+    {
+      "scene_number": 3,
+      "timestamp_range": "00:14-00:22",
+      "narration": "Batch your hooks first, then generate variants with AI.",
+      "visual_prompt": "Storyboard cards turning into short clips",
+      "duration_sec": 8
+    },
+    {
+      "scene_number": 4,
+      "timestamp_range": "00:22-00:30",
+      "narration": "Try this workflow today and track how much time you save.",
+      "visual_prompt": "Timer and success metrics overlay",
+      "duration_sec": 8
+    }
+  ],
+  "cta": "Comment your biggest bottleneck and I will map a better stack.",
+  "hashtags": [
+    "#AIProductivity",
+    "#CreatorWorkflow",
+    "#YouTubeShorts",
+    "#InstagramReels",
+    "#Automation"
+  ]
+}

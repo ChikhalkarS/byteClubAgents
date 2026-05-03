@@ -1,0 +1,7 @@
+{
+  "duration_sec": 30,
+  "video_path": "./output/video_1.mp4",
+  "thumbnail_path": "./output/thumbnail_1.jpg",
+  "generation_id": "1234567890",
+  "status": "completed"
+}

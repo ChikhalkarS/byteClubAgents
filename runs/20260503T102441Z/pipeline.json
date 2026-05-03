@@ -1,0 +1,105 @@
+{
+  "ideation": {
+    "area_of_interest": "AI productivity hacks for creators",
+    "target_platforms": [
+      "youtube",
+      "instagram"
+    ],
+    "selected_angle": "AI productivity hacks for creators: practical daily workflow wins",
+    "trends": [
+      {
+        "trend_name": "AI productivity hacks for creators: 3 mistakes creators repeat",
+        "source": "instagram",
+        "rationale": "Short educational formats with mistakes framing perform well.",
+        "audience": "Creators and founders",
+        "hook_angle": "Start with the most expensive mistake first",
+        "viral_score": 82
+      },
+      {
+        "trend_name": "AI productivity hacks for creators: before/after stack",
+        "source": "youtube_shorts",
+        "rationale": "Before-after contrast increases watch completion.",
+        "audience": "Productivity-focused creators",
+        "hook_angle": "Show old vs new workflow in first 2 seconds",
+        "viral_score": 79
+      },
+      {
+        "trend_name": "AI productivity hacks for creators: top tools this week",
+        "source": "instagram",
+        "rationale": "Weekly tool lists are highly saveable.",
+        "audience": "Early adopters",
+        "hook_angle": "Rank tools by time saved per day",
+        "viral_score": 76
+      }
+    ]
+  },
+  "content_package": {
+    "title": "AI productivity hacks for creators: 30-Second Creator Upgrade",
+    "hook": "Stop wasting hours. Fix your workflow in 30 seconds.",
+    "caption": "Three quick changes to make your creator workflow faster today.",
+    "description": "A compact breakdown of practical workflow upgrades with clear steps.",
+    "script": "Hook with the biggest workflow mistake, reveal a better stack, and end with a simple challenge for viewers to apply today.",
+    "scenes": [
+      {
+        "scene_number": 1,
+        "timestamp_range": "00:00-00:06",
+        "narration": "Most creators lose hours on avoidable setup mistakes.",
+        "visual_prompt": "Fast montage of cluttered editing timeline",
+        "duration_sec": 6
+      },
+      {
+        "scene_number": 2,
+        "timestamp_range": "00:06-00:14",
+        "narration": "Use one capture tool, one script template, and one publish checklist.",
+        "visual_prompt": "Clean split-screen of three tools",
+        "duration_sec": 8
+      },
+      {
+        "scene_number": 3,
+        "timestamp_range": "00:14-00:22",
+        "narration": "Batch your hooks first, then generate variants with AI.",
+        "visual_prompt": "Storyboard cards turning into short clips",
+        "duration_sec": 8
+      },
+      {
+        "scene_number": 4,
+        "timestamp_range": "00:22-00:30",
+        "narration": "Try this workflow today and track how much time you save.",
+        "visual_prompt": "Timer and success metrics overlay",
+        "duration_sec": 8
+      }
+    ],
+    "cta": "Comment your biggest bottleneck and I will map a better stack.",
+    "hashtags": [
+      "#AIProductivity",
+      "#CreatorWorkflow",
+      "#YouTubeShorts",
+      "#InstagramReels",
+      "#Automation"
+    ]
+  },
+  "video": {
+    "duration_sec": 30,
+    "video_path": "output/mock-video-20260503T102441Z.mp4",
+    "thumbnail_path": "output/mock-video-20260503T102441Z.jpg",
+    "generation_id": "mock-gen-20260503T102441Z",
+    "status": "success"
+  },
+  "publish": {
+    "platform": "youtube",
+    "title": "AI productivity hacks for creators: 30-Second Creator Upgrade",
+    "description": "A compact breakdown of practical workflow upgrades with clear steps.",
+    "tags": [
+      "#AIProductivity",
+      "#CreatorWorkflow",
+      "#YouTubeShorts",
+      "#InstagramReels",
+      "#Automation"
+    ],
+    "video_path": "output/mock-video-20260503T102441Z.mp4",
+    "visibility": "unlisted",
+    "upload_status": "success",
+    "video_id": "7fd4b2c9ae8d",
+    "url": "https://youtube.com/watch?v=7fd4b2c9ae8d"
+  }
+}
